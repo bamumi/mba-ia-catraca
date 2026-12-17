@@ -1,9 +1,9 @@
 # Catraca · PRD inicial
 Referência: fase 311, Desafios Técnicos do MBA Full Cycle. O produto é um MVP local de venda e check-in de ingressos para eventos pequenos. Pagamentos são simulados. Cada feature será avaliada em sessão separada da implementação; relatório novo para cada rodada, sem edição retroativa.
- 
+
 ## Arquitetura
 Node.js 24 LTS, HTTP e páginas renderizadas pelo servidor; SQLite local (node:sqlite), Docker e scripts reproduzíveis. Dinheiro em centavos. Compra, edição de capacidade, cancelamento, check-in e resultado do gateway compartilham transações de escrita. O processo grava apenas final simulado do cartão/resultado programado, nunca o cartão completo. Worker retoma pagamentos pendentes usando os prazos persistidos; só pode atualizar um ingresso ainda pendente de evento publicado. Cancelamento transforma todos os ingressos elegíveis na mesma transação. Autorização por sessão e checagem de propriedade na operação de gestão, nunca só na interface.
- 
+
 ## Dependências e waves
 | ID | Feature | Consome | Provê |
 |---|---|---|---|
@@ -13,9 +13,9 @@ Node.js 24 LTS, HTTP e páginas renderizadas pelo servidor; SQLite local (node:s
 | F04 | Compra e ingressos | F01, F02, F03 | reserva concorrente, preço da compra, estado e Meus ingressos R03/R05–R09 |
 | F05 | Check-in, cancelamento e painel | F03, F04 | operação do organizador, consistência e receita R10–R12 |
 | F06 | Web e API parceira | F01, F03, F04, F05 | vitrine, gestão de URL própria, interface de conta e três endpoints fixos |
- 
+
 Wave 1 (paralela): F01 + F02. Wave 2: F03. Wave 3: F04. Wave 4: F05. Wave 5: F06. Harness e integração final orquestram todas. Contratos detalhados antes da implementação em cada wave.
- 
+
 ## Critérios entre features
 - X01 F01→F03: organizador A cria/edita o próprio evento; B, participante e visitante não veem E1 por URL nem conseguem operá-lo (R13).
 - X02 F01→F04: participante vê apenas suas compras; compras parceiras não vinculam a contas, mesmo se o e-mail coincidir (R06/R09).
@@ -27,13 +27,13 @@ Wave 1 (paralela): F01 + F02. Wave 2: F03. Wave 3: F04. Wave 4: F05. Wave 5: F06
 - X08 F03→F06: vitrine/API não mostram rascunho ou cancelado; gestão tem URL própria (R01/R02/R04).
 - X09 F04→F06: vitrine e API concorrem pela mesma lotação, API devolve 202/409, Meus ingressos mostra estado e código (R05–R09).
 - X10 F05→F06: UI mostra resultados exatos de check-in e painel, e API observa estorno/cancelamento mesmo após resposta tardia (R10–R12).
- 
+
 ## Gates finais
 Clone limpo, Docker sobe com seed repetível sem chaves reais. Fluxo oficial do avaliador ponta a ponta; duas ondas de 30 compras simultâneas para lotação 5 devem dar 5×202 e 25×409 por evento; testar atualização de preço mantendo histórico, retorno tardio após cancelamento, URL direta com outro papel e subida/reinício/derrubada. Documentar links dos PRs paralelos, tempos dos commits, estado real e relatórios independentes.
- 
+
 ## Fora de escopo
 Deploy, pagamento real, e-mail/notificações, app mobile, ênfase em design, cadastro de organizador, compra de múltiplos ingressos, mapa de assentos, transferência/cancelamento pelo participante e atualização em tempo real.
- 
+
 ## Aceite por feature
 | Critério | Prova essencial |
 |---|---|
@@ -51,7 +51,7 @@ Deploy, pagamento real, e-mail/notificações, app mobile, ênfase em design, ca
 | F06-A1 | Vitrine exibe somente publicados não cancelados, com “Ingressos esgotados” ao alcançar lotação, sem vazar dados de gestão (R02/R07/R13). |
 | F06-A2 | GET /api/partner/events, POST /api/partner/events/{eventId}/purchases e GET /api/partner/tickets/{ticketId} implementam campos/status/erros do enunciado e ordem chave → corpo → evento → lotação. |
 | F06-A3 | Do login ao check-in e cancelamento, telas usam as mesmas operações transacionais da API; gestão tem URL estável (R04/R06/R10–R13). |
- 
+
 ## Regras de integração
 - Categoria de erro HTTP para parceiro: sem chave válida → 401 unauthorized; corpo inválido → 422 invalid_request; evento inexistente/rascunho/cancelado → 404 event_not_available; sem vagas → 409 sold_out; ticket inexistente → 404 ticket_not_found.
 - A inserção de compra congela preço e agenda a decisão do gateway em uma única transação. Concorrência entre processos deve se resolver no banco, não com memória do processo.

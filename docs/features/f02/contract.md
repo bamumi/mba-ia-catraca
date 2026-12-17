@@ -14,7 +14,7 @@ Pré-requisito: Node.js 24 LTS. Executar `node --test tests/gateway.test.mjs`.
   janela inclusiva (por padrão sorteados uniformemente). `dueAt` é
   `now() + delay`. Não retornar cartão completo nem sufixo.
 - O consumidor deve persistir apenas o resultado e o prazo, nunca o cartão.
- 
+
 ## Itens verificáveis
 
 | Item | Critério | Evidência |
