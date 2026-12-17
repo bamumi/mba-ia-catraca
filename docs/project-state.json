@@ -1,38 +1,46 @@
 {
   "phase": 311,
-  "stage": "wave-5",
+  "stage": "local_gates_pass_docker_and_github_pending",
   "published": false,
   "submitted": false,
   "features": [
     {
       "id": "F01",
-      "status": "standalone_pass_cross_feature_pending",
-      "latestEvaluation": "docs/features/f01/evaluations/2026-12-17-3f69104.md"
+      "status": "local_criteria_pass",
+      "latestEvaluation": "docs/features/f01/evaluations/2026-12-17-9000565.md"
     },
     {
       "id": "F02",
-      "status": "standalone_pass_cross_feature_pending",
-      "latestEvaluation": "docs/features/f02/evaluations/2026-12-17-8ee36ee.md"
+      "status": "local_criteria_pass",
+      "latestEvaluation": "docs/features/f02/evaluations/2026-12-17-9000565.md"
     },
     {
       "id": "F03",
-      "status": "standalone_pass_cross_feature_pending",
-      "latestEvaluation": "docs/features/f03/evaluations/2026-12-17-7237811.md"
+      "status": "local_criteria_pass",
+      "latestEvaluation": "docs/features/f03/evaluations/2026-12-17-9000565.md"
     },
     {
       "id": "F04",
-      "status": "standalone_pass_cross_feature_pending",
-      "latestEvaluation": "docs/features/f04/evaluations/2026-12-17-d2d04f0.md"
+      "status": "local_criteria_pass",
+      "latestEvaluation": "docs/features/f04/evaluations/2026-12-17-9000565.md"
     },
     {
       "id": "F05",
-      "status": "standalone_pass_cross_feature_pending",
-      "latestEvaluation": "docs/features/f05/evaluations/2026-12-17-447ee6e.md"
+      "status": "local_criteria_pass",
+      "latestEvaluation": "docs/features/f05/evaluations/2026-12-17-9000565.md"
     },
     {
       "id": "F06",
-      "status": "implementation_in_progress",
-      "latestEvaluation": null
+      "status": "local_criteria_pass",
+      "latestEvaluation": "docs/features/f06/evaluations/2026-12-17-9000565.md"
     }
-  ]
+  ],
+  "evaluatedCommit": "900056548798a8b9188dcc9f91a01c7b0ac2771c",
+  "deliveryChecks": {
+    "nodeTests": "30/30",
+    "httpGroups": "11/11",
+    "dockerCompose": "pending",
+    "githubParallelPRs": "pending",
+    "fullCycleReceipt": "not_submitted"
+  }
 }

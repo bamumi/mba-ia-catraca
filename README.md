@@ -22,6 +22,7 @@ node scripts/verify-flow.mjs http://127.0.0.1:3000
 ```
 
 O roteiro leva aproximadamente um minuto por usar as janelas do gateway de demonstração sem acelerá-las. Ele inclui duas rajadas de 30 compras para eventos de cinco vagas, recebendo 5 HTTP 202 e 25 HTTP 409 em cada rodada.
+Validação em clone limpo com Node 24: 30 testes automatizados e 11 grupos HTTP passaram. Os relatórios independentes registram também o reinício, o isolamento e os cenários de cancelamento. Isso não comprova Docker Compose nem substitui os PRs públicos.
 
 ## Endereços
 - Web: http://localhost:3000
