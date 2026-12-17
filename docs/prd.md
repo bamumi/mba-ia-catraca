@@ -33,3 +33,27 @@ Clone limpo, Docker sobe com seed repetível sem chaves reais. Fluxo oficial do 
  
 ## Fora de escopo
 Deploy, pagamento real, e-mail/notificações, app mobile, ênfase em design, cadastro de organizador, compra de múltiplos ingressos, mapa de assentos, transferência/cancelamento pelo participante e atualização em tempo real.
+ 
+## Aceite por feature
+| Critério | Prova essencial |
+|---|---|
+| F01-A1 | Criar participante com nome/e-mail/senha; e-mail normalizado e único; verificar senha e token; seed idempotente com dois organizadores distintos. |
+| F02-A1 | Rejeitar cartão que não seja string com 16 dígitos ASCII; testar cada final, faixas de tempo e outros finais sem conservar PAN. |
+| F03-A1 | Criar como rascunho; recusar nome/local em branco, preço não positivo, lotação não inteira e data passada ao criar e editar (R01/R02). |
+| F03-A2 | Publicar e listar o evento e expor URL de gestão exclusiva do dono, inclusive contra acesso direto (R02/R04/R13). |
+| F03-A3 | Editar preço/lotação futura sem alterar ingressos vendidos nem deixar capacidade abaixo dos já ocupados (R03). |
+| F04-A1 | As compras por ambos os canais criam uma única unidade pendente, com código único, e ocupam vaga imediatamente (R05/R06/R09). |
+| F04-A2 | Compras concorrentes nunca excedem a lotação; duas rodadas de 30 pedidos para 5 lugares dão 5 aceitações e 25 recusas por rodada (R07). |
+| F04-A3 | Gateway muda pendente para confirmado ou recusado; recusa libera lugar. Meus ingressos apresenta apenas evento, status e código do comprador autenticado (R05/R08/R09). |
+| F05-A1 | Validar código/evento, evento cancelado, confirmação e uso anterior, nessa ordem, com a mensagem exata; marcar entrada uma única vez (R10). |
+| F05-A2 | Cancelamento é irreversível: despublica, bloqueia novas compras/edição e converte confirmados em estornados, pendentes em cancelados em até 10 s. Resultado tardio não altera nenhum dos dois (R11). |
+| F05-A3 | Painel soma ambos os canais; confirmados incluem check-ins, check-ins só incluem confirmados; receita só dos confirmados pelo preço histórico; calcular estornos e vagas por estado (R05/R12). |
+| F06-A1 | Vitrine exibe somente publicados não cancelados, com “Ingressos esgotados” ao alcançar lotação, sem vazar dados de gestão (R02/R07/R13). |
+| F06-A2 | GET /api/partner/events, POST /api/partner/events/{eventId}/purchases e GET /api/partner/tickets/{ticketId} implementam campos/status/erros do enunciado e ordem chave → corpo → evento → lotação. |
+| F06-A3 | Do login ao check-in e cancelamento, telas usam as mesmas operações transacionais da API; gestão tem URL estável (R04/R06/R10–R13). |
+ 
+## Regras de integração
+- Categoria de erro HTTP para parceiro: sem chave válida → 401 unauthorized; corpo inválido → 422 invalid_request; evento inexistente/rascunho/cancelado → 404 event_not_available; sem vagas → 409 sold_out; ticket inexistente → 404 ticket_not_found.
+- A inserção de compra congela preço e agenda a decisão do gateway em uma única transação. Concorrência entre processos deve se resolver no banco, não com memória do processo.
+- A compra retorna 202 imediatamente; o contrato do produto usa 2–5 s e 30–40 s por padrão, nunca aceleração de teste. Não renderizar dados do evento antes de autorização.
+- Cada branch tem primeiro e último commits reais e independentes; o relatório do avaliador testa o commit registrado, não a intenção do PR. Onde um critério depende de wave posterior, seu aceite só pode fechar após a integração correspondente.
