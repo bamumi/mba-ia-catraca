@@ -1,14 +1,38 @@
 {
   "phase": 311,
-  "stage": "wave-1",
+  "stage": "wave-2",
   "published": false,
   "submitted": false,
   "features": [
-    {"id":"F01","status":"implementation_in_progress","latestEvaluation":null},
-    {"id":"F02","status":"implementation_in_progress","latestEvaluation":null},
-    {"id":"F03","status":"planned","latestEvaluation":null},
-    {"id":"F04","status":"planned","latestEvaluation":null},
-    {"id":"F05","status":"planned","latestEvaluation":null},
-    {"id":"F06","status":"planned","latestEvaluation":null}
+    {
+      "id": "F01",
+      "status": "standalone_pass_cross_feature_pending",
+      "latestEvaluation": "docs/features/f01/evaluations/2026-12-17-3f69104.md"
+    },
+    {
+      "id": "F02",
+      "status": "standalone_pass_cross_feature_pending",
+      "latestEvaluation": "docs/features/f02/evaluations/2026-12-17-8ee36ee.md"
+    },
+    {
+      "id": "F03",
+      "status": "implementation_in_progress",
+      "latestEvaluation": null
+    },
+    {
+      "id": "F04",
+      "status": "planned",
+      "latestEvaluation": null
+    },
+    {
+      "id": "F05",
+      "status": "planned",
+      "latestEvaluation": null
+    },
+    {
+      "id": "F06",
+      "status": "planned",
+      "latestEvaluation": null
+    }
   ]
 }
