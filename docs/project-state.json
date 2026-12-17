@@ -1,6 +1,6 @@
 {
   "phase": 311,
-  "stage": "wave-3",
+  "stage": "wave-4",
   "published": false,
   "submitted": false,
   "features": [
@@ -21,12 +21,12 @@
     },
     {
       "id": "F04",
-      "status": "implementation_in_progress",
+      "status": "standalone_pass_cross_feature_pending",
       "latestEvaluation": null
     },
     {
       "id": "F05",
-      "status": "planned",
+      "status": "implementation_in_progress",
       "latestEvaluation": null
     },
     {
