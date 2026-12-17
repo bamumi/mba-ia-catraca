@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+    init: true
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - catraca-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/health', {signal: AbortSignal.timeout(1000)}).then(r => {if (!r.ok) process.exitCode = 1;}, () => {process.exitCode = 1;});"
+      interval: 2s
+      timeout: 2s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  catraca-data:

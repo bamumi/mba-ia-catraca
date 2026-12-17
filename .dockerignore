@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!package.json
+!src/
+!src/**
+src/**/.env
+src/**/.env.*
+src/**/*.sqlite*
