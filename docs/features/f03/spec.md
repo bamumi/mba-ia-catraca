@@ -1,0 +1,4 @@
+# F03 · Eventos
+SQLite table events with id/owner_id/name/starts_at/local/capacity/price_cents/status. Status draft→published→cancelled, never reverse. Store dates normalized to UTC; use epoch for comparison. Service takes the identity account from the HTTP session, never a role sent by the client. Read lists filter owner_id; direct lookups conceal private details from anyone without ownership. Public projections include only published events and expose no owner fields.
+ 
+A transaction that edits capacity must check the same occupied state as purchase (pending + confirmed). Before F04, use a pluggable occupied lookup defaulting to 0; F04 supplies its query against the same SQLite connection, F06 must wire it before exposing edits. Ensure check and update are serialized with F04 purchases under BEGIN IMMEDIATE. Cancel event lifecycle and tickets together in F05.

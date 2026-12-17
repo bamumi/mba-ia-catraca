@@ -1,0 +1,2 @@
+# F05 · Operação
+Under owner authorization and a transaction, valid check-in claims ticket once without changing ticket status. Reject invalid code/other event before cancelled event, then not confirmed, then already checked in. Cancellation atomically changes published event to cancelled, all current confirmed to refunded and pending to cancelled. Dashboard uses one consistent database query, prices saved per ticket, and zero capacity on cancelled event.

@@ -1,0 +1,2 @@
+# F06 · Interface e API parceira
+Thin Node HTTP layer and server-rendered HTML. Escape all user-provided text, HttpOnly SameSite session cookie; authorize role and owner in addition to authenticated session. Expose health, sign up/in/out, home with published events, participant purchase and tickets, organizer list and direct URL with event actions/dashboard. Enforce exact fixed partner contract from Full Cycle phase 311. Do not collect live card numbers; local-only synthetic sandbox accepts the brief’s simulation inputs. Never log card data.

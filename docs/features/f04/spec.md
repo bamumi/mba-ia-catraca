@@ -1,0 +1,2 @@
+# F04 · Compras
+One SQLite ticket per purchase. Persist event id, optional participant id, buyer email, captured cents, unique opaque code, state, checked-in flag, scheduled decision and due time. No PAN or raw request storage. In BEGIN IMMEDIATE, check published event and live occupancy, reject sold out or insert pending. Callback/worker acts only on due pending records whose event remains published. Delay is deterministic in tests and defaults to the F02 prescribed ranges. Authorized participant reads by FK, never email; partner tickets have no participant id.
