@@ -1,2 +1,9 @@
 # F04 · Compras
 One SQLite ticket per purchase. Persist event id, optional participant id, buyer email, captured cents, unique opaque code, state, checked-in flag, scheduled decision and due time. No PAN or raw request storage. In BEGIN IMMEDIATE, check published event and live occupancy, reject sold out or insert pending. Callback/worker acts only on due pending records whose event remains published. Delay is deterministic in tests and defaults to the F02 prescribed ranges. Authorized participant reads by FK, never email; partner tickets have no participant id.
+
+## Node 24 integration
+- `initializeTicketsSchema(db)` is idempotent. Initialize accounts and events before starting server; supply the same SQLite connection to tickets and events. Set SQLite's busy timeout when opening connections.
+- `createTicketsService(db, {clock = Date.now, chooseDelay} = {})` provides `occupied(eventId)`, `purchasePartner(eventId, {buyerEmail, cardNumber})`, `purchaseParticipant(account, eventId, {cardNumber})`, `getPartner(ticketId)`, `listParticipant(account)`, `settleDue()`, and `startWorker({intervalMs = 25, onError = console.error} = {})`. The last returns a stop function and immediately processes already-due entries at startup.
+- Purchases return exactly `{ticketId, code, status}`. Partner read returns `{ticketId, code, eventId, status, checkedIn}` or null; participant list adds `eventName`. Partner authentication belongs to F06.
+- Errors are `TicketError` with `code`: `invalid_request`, `event_not_available`, `sold_out`, or `forbidden` for an unauthorized participant route.
+- The SQL update is an atomic write with a status/event guard, so an unavailable event stays terminal regardless of race with cancellation. List/read methods do not trigger payment processing; call `settleDue()` explicitly in deterministic tests, or start worker for runtime.
