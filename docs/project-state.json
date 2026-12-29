@@ -1,46 +1,48 @@
 {
   "phase": 311,
-  "stage": "local_gates_pass_docker_and_github_pending",
-  "published": false,
+  "stage": "delivery_checks_pass",
+  "published": true,
   "submitted": false,
   "features": [
     {
       "id": "F01",
-      "status": "local_criteria_pass",
-      "latestEvaluation": "docs/features/f01/evaluations/2026-12-17-9000565.md"
+      "status": "complete",
+      "latestEvaluation": "docs/features/f01/evaluations/2026-12-29-9000565-astra62.md"
     },
     {
       "id": "F02",
-      "status": "local_criteria_pass",
-      "latestEvaluation": "docs/features/f02/evaluations/2026-12-17-9000565.md"
+      "status": "complete",
+      "latestEvaluation": "docs/features/f02/evaluations/2026-12-29-9000565-astra62.md"
     },
     {
       "id": "F03",
-      "status": "local_criteria_pass",
-      "latestEvaluation": "docs/features/f03/evaluations/2026-12-17-9000565.md"
+      "status": "complete",
+      "latestEvaluation": "docs/features/f03/evaluations/2026-12-29-9000565-astra62.md"
     },
     {
       "id": "F04",
-      "status": "local_criteria_pass",
-      "latestEvaluation": "docs/features/f04/evaluations/2026-12-17-9000565.md"
+      "status": "complete",
+      "latestEvaluation": "docs/features/f04/evaluations/2026-12-29-9000565-astra62.md"
     },
     {
       "id": "F05",
-      "status": "local_criteria_pass",
-      "latestEvaluation": "docs/features/f05/evaluations/2026-12-17-9000565.md"
+      "status": "complete",
+      "latestEvaluation": "docs/features/f05/evaluations/2026-12-29-9000565-astra62.md"
     },
     {
       "id": "F06",
-      "status": "local_criteria_pass",
-      "latestEvaluation": "docs/features/f06/evaluations/2026-12-17-9000565.md"
+      "status": "complete",
+      "latestEvaluation": "docs/features/f06/evaluations/2026-12-29-9000565-astra62.md"
     }
   ],
   "evaluatedCommit": "900056548798a8b9188dcc9f91a01c7b0ac2771c",
   "deliveryChecks": {
     "nodeTests": "30/30",
     "httpGroups": "11/11",
-    "dockerCompose": "pending",
-    "githubParallelPRs": "pending",
-    "fullCycleReceipt": "not_submitted"
-  }
+    "dockerCompose": "passed",
+    "githubParallelPRs": "merged",
+    "fullCycleReceipt": "not_submitted",
+    "browserSmoke": "passed"
+  },
+  "deliveryEvidence": "docs/validacao-entrega.md"
 }
